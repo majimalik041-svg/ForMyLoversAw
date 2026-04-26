@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Lia Sayang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-lover: 'Dancing Script', cursive;
+            --font-main: 'Arial', sans-serif;
+        }
+
+        body, html {
+            height: 100%; margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            font-family: var(--font-main); overflow: hidden;
+            background: transparent; 
+        }
+
+        .bg-image {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; 
+            background-image: url('romantis.png'); 
+            background-size: cover; background-position: center;
+            filter: brightness(0.8);
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.35); 
+            padding: 20px; border-radius: 25px;
+            text-align: center; backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 310px; height: 520px; 
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            color: white; z-index: 10;
+        }
+
+        .mochi-img {
+            width: 130px; height: 130px;
+            border-radius: 15px; object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.4); 
+            margin-top: 5px; flex-shrink: 0;
+        }
+
+        .fade-text { font-size: 1.2rem; font-weight: bold; margin-top: 10px; margin-bottom: 5px; animation: fadeIn 1.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .text-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding-top: 5px; overflow: hidden;}
+        .sub-text { font-size: 0.9rem; line-height: 1.5; color: #fff; min-height: 40px; }
+        .lover-font { font-family: var(--font-lover); font-size: 1.2rem; color: #ffb7c5; margin-top: 5px; }
+        .credit-text { font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); margin-top: 5px; }
+
+        .btn-container { margin-bottom: 10px; display: flex; gap: 8px; opacity: 0; transition: 0.5s; pointer-events: none; }
+        .btn-show { opacity: 1 !important; pointer-events: auto !important; }
+        
+        button { padding: 8px 20px; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+        #btnBoleh { background: rgba(255, 255, 255, 0.8); color: #000; }
+        #btnGak { background: rgba(255, 77, 109, 0.8); color: #fff; }
+
+        .hidden { display: none !important; }
+
+        /* NOTIFIKASI */
+        .notification {
+            position: fixed; top: -150px; width: 290px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px; padding: 12px;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100; cursor: pointer;
+        }
+
+        .notif-pp { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .notif-bounce { animation: shake 0.4s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        .notif-content { flex: 1; color: #333; text-align: left; }
+        .notif-name { font-weight: bold; font-size: 0.85rem; margin: 0; color: #000; }
+        .notif-msg { font-size: 0.75rem; margin: 2px 0; color: #444; font-weight: 500; }
+        .notif-action { color: #007AFF; font-size: 0.72rem; font-weight: bold; margin-right: 8px; }
+
+        /* SCROLL BOX SURAT DENGAN FONT ESTETIK */
+        .surat-box {
+            background: rgba(255, 240, 243, 0.92); 
+            color: #333; 
+            padding: 18px;
+            border-radius: 15px; 
+            /* PAKAI FONT ESTETIK YANG SAMA */
+            font-family: var(--font-lover); 
+            font-size: 1.25rem; 
+            line-height: 1.4; 
+            text-align: left;
+            margin-top: 5px; 
+            border: 1px dashed #ff4d6d;
+            height: 280px; 
+            overflow-y: auto; 
+            white-space: pre-wrap;
+            box-shadow: inset 0 0 10px rgba(255, 77, 109, 0.1);
+            text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.1);
+        }
+
+        /* Percantik Scrollbar */
+        .surat-box::-webkit-scrollbar { width: 4px; }
+        .surat-box::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+    </style>
+</head>
+<body onclick="mulaiMusik()">
+
+    <div class="bg-image"></div>
+    <audio id="mySong" src="sayangkulia.mp3" loop></audio>
+
+    <div id="notif" class="notification" onclick="goToPage4()">
+        <img src="Malik.jpg" class="notif-pp">
+        <div class="notif-content">
+            <p class="notif-name">mᥲᥣіk (ѕᥙᥲmі ᥒуᥲ ᥣіᥲ🤍)</p>
+            <p id="msgNotif" class="notif-msg">ѕᥲуᥲᥒg</p>
+            <div style="display: flex; margin-top: 5px;">
+                <span class="notif-action">𝗋ᥱρᥣᥲу</span>
+                <span class="notif-action">ᑲᥲᥣᥲѕ</span>
+                <span class="notif-action">ρᥱᥒᥴᥲ𝗍</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="page1">
+        <img src="mochi.webp" class="mochi-img">
+        <div class="fade-text" id="header1"></div>
+        <div class="text-area">
+            <p class="sub-text" id="greet1"></p>
+            <p class="sub-text" id="askPap"></p>
+        </div>
+        <div class="btn-container" id="btnMain">
+            <button id="btnBoleh" onclick="goToPage2()">ᑲ᥆ᥣᥱһ</button>
+            <button id="btnGak" onclick="pencetGak()">gᥲk</button>
+        </div>
+        <div class="credit-text">ᑲᥡ mᥲᥣіk</div>
+    </div>
+
+    <div class="card hidden" id="page2">
+        <img src="mochi-2.webp" class="mochi-img">
+        <div class="fade-text" id="header2"></div>
+        <div class="text-area"><p class="sub-text" id="textWait"></p><div id="countdown" style="font-size: 3rem; color: #ff4d6d; font-weight: bold;"></div></div>
+        <div class="credit-text">ᑲᥡ mᥲᥣіk</div>
+    </div>
+
+    <div class="card hidden" id="page3">
+        <img src="mochi-3.webp" class="mochi-img">
+        <div class="fade-text">𝗍ᥲрі ᑲ᥆һ᥆ᥒg 😆</div>
+        <div class="text-area">
+            <p id="finalText" class="sub-text"></p>
+            <span class="lover-font" id="foreverText"></span>
+            <span class="lover-font" id="stayText" style="color:white; font-size: 1rem;"></span>
+            <p style="font-size: 0.75rem; margin-top: 5px; opacity: 0.8;" id="lastRemind"></p>
+        </div>
+        <div class="credit-text">ᑲᥡ mᥲᥣіk</div>
+    </div>
+
+    <div class="card hidden" id="page4">
+        <img src="mochi.webp" class="mochi-img">
+        <div class="fade-text">ѕᥙ𝗋ᥲ𝗍 ᥙᥒ𝗍ᥙk ᥣіᥲ 💌</div>
+        <div class="text-area">
+            <div class="surat-box" id="isiSurat"></div>
+        </div>
+        <div class="credit-text">ᑲᥡ mᥲᥣіk</div>
+    </div>
+
+    <script>
+        const song = document.getElementById('mySong');
+        let musikMulai = false;
+        function mulaiMusik() { if(!musikMulai) { song.play().catch(() => {}); musikMulai = true; } }
+
+        function typeWriter(id, text, speed, callback) {
+            let i = 0; const el = document.getElementById(id);
+            el.innerHTML = "";
+            function type() {
+                if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, speed); }
+                else if (callback) callback();
+            }
+            type();
+        }
+
+        window.onload = () => {
+            const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+            const hrs = new Date().getHours();
+            let waktu = hrs < 12 ? "ρᥲgі" : hrs < 17 ? "ѕіᥲᥒg" : hrs < 20 ? "ѕ᥆𝗋ᥱ" : "mᥲᥣᥲm";
+            document.getElementById('header1').innerHTML = `mᥱ𝗍 һᥲ𝗋і сіᥒ𝗍ᥲ kᥙ, ${tgl}💘`;
+            setTimeout(() => {
+                typeWriter("greet1", `ѕᥱᥣᥲmᥲ𝗍 ${waktu} ѕᥲуᥲᥒgg kᥙᥙ, kᥱkᥲѕіһ kᥙᥙ dᥲᥒ ѕᥱmᥱѕ𝗍ᥲ kᥙᥙ😝`, 50, () => {
+                    typeWriter("askPap", `ᑲ𝗍ᥕ ᑲ᥆ᥣᥱһ mіᥒ𝗍ᥲ ρᥲρ ᥒуᥲ gᥲkk?😖😚`, 50, () => {
+                        document.getElementById('btnMain').classList.add('btn-show');
+                    });
+                });
+            }, 800);
+        };
+
+        function goToPage2() {
+            mulaiMusik();
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            document.getElementById('header2').innerHTML = "αһᥲууу mᥲсіһһ ѕᥲуᥲᥒgkᥙᥙᥙ 😝😘";
+            setTimeout(() => { typeWriter("textWait", "ᥱᥱі𝗍𝗍ѕ..🌚 dᥲᥣᥲm һі𝗍ᥙᥒgᥲᥒ 5 dᥱ𝗍іk, kᥲmᥙ gᥲ ᥴᥲᥒ𝗍іk ᥣᥲgі уᥲ~~🤭", 50, startCountdown); }, 500);
+        }
+
+        function startCountdown() {
+            let count = 5; const timerDiv = document.getElementById('countdown');
+            const interval = setInterval(() => { timerDiv.innerHTML = `⏳${count}`; count--; if (count < 0) { clearInterval(interval); goToPage3(); } }, 1000);
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+            typeWriter("finalText", "kᥲmᥙ 𝗍ᥱ𝗍ᥲρ ᥴᥲᥒ𝗍іk k᥆, dᥲᥒ ᥣᥱᑲіһ ᥴᥲᥒ𝗍іk dᥲ𝗋іρᥲdᥲ ᥴᥱᥕᥱk dіᥣᥙᥲ𝗋𝗋, ѕᥲmρᥱ ᥲkᥙ ρᥱᥒgᥱᥒ ρіᥒgѕᥲᥒ mᥱᥣіһᥲ𝗍 ᥲуᥙᥲᥒ mᥙᥙ ᥲᥕᥕ🤭", 40, () => {
+                typeWriter("foreverText", "I hope we will be forever until the end🤍", 50, () => {
+                    typeWriter("stayText", "Don't think about breaking up😌, I still love you forever~", 40, () => {
+                        typeWriter("lastRemind", "( ᑲ𝗍ᥕ jᥲᥒgᥲᥒ ᥣᥙρᥲ ρᥲρ ᥒуᥲ уᥲ🤭 )", 50, showNotifSequentially);
+                    });
+                });
+            });
+        }
+
+        function showNotifSequentially() {
+            const messages = ["ѕᥲуᥲᥒg", "ѕᥲуᥲᥒg", "һᥱһᥱ ѕᥲуᥲᥒgg", "ᥲᥒᥙ...", "ᥲρᥲ уᥲ.. ᥱһ іуᥲ", "ᥲkᥙ ᥲdᥲ ѕᥙ𝗋ᥲ𝗍 ᥙᥒ𝗍ᥙk kᥲmᥙ ѕᥲуᥲᥒgg"];
+            const notif = document.getElementById('notif');
+            const msgEl = document.getElementById('msgNotif');
+            notif.style.top = "20px";
+            let index = 1;
+            const interval = setInterval(() => {
+                if (index < messages.length) {
+                    notif.classList.remove('notif-bounce'); void notif.offsetWidth; notif.classList.add('notif-bounce');
+                    msgEl.innerHTML = messages[index]; index++;
+                } else { clearInterval(interval); }
+            }, 2000);
+        }
+
+        function goToPage4() {
+            document.getElementById('notif').style.top = "-150px";
+            document.getElementById('page3').classList.add('hidden');
+            document.getElementById('page4').classList.remove('hidden');
+            
+            const suratLengkap = `Untuk kamu, cintaku 🤍
+
+Aku cuma mau kamu tahu satu hal yang paling jujur dari hati aku—aku sayang kamu 100%. Bukan setengah, bukan sementara, tapi sepenuhnya. Di antara semua yang pernah aku lihat, kamu tetap yang paling cantik, paling beda, dan paling berarti buat aku. Tidak ada cewek lain yang bisa dibandingin sama kamu, dan aku juga nggak mau cari yang lain.
+
+Aku janji akan tetap setia sama kamu. Aku nggak butuh yang lain, karena kamu sudah lebih dari cukup buat aku. Kamu itu alasan aku bertahan, alasan aku senyum, dan alasan aku nggak mau kehilangan apa yang kita punya sekarang.
+
+Aku nggak mau putus sama kamu. Aku maunya kita terus bareng, sampai waktu yang bener-bener memisahkan kita nanti—bukan karena masalah, tapi karena kita sudah sampai di tahap menikah dan hidup bersama.
+
+Still with me, my love.
+I still love youu, and I always will.
+
+Jangan pernah ragu sama perasaan aku, karena dari awal sampai sekarang, kamu tetap jadi pilihan yang sama—dan akan selalu begitu.
+
+Dengan penuh cinta,
+Lia🤍`;
+
+            typeWriter("isiSurat", suratLengkap, 30);
+        }
+
+        function pencetGak() { 
+            let btnBoleh = document.getElementById('btnBoleh');
+            let curSize = parseInt(window.getComputedStyle(btnBoleh).fontSize);
+            btnBoleh.style.fontSize = (curSize + 10) + "px"; 
+        }
+    </script>
+</body>
+</html>
